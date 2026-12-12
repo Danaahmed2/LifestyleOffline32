@@ -1,32 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lifestyle & Habits</title>
-<link rel="stylesheet" href="app.css">
+<meta name="theme-color" id="metaThemeColor" content="#0b0f1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="static/logo.png">
+<link rel="apple-touch-icon" href="static/icon-192.png">
+<link rel="stylesheet" href="static/app.css">
 </head>
 <body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
 <div class="shell">
   <aside class="side" id="side">
-    <div class="brand"><span class="logo" aria-hidden="true"></span>Lifestyle &amp; Habits</div>
-    <div class="userbox">
-      <span class="muted small">Signed in as</span>
-      <strong id="userName"></strong>
+    <div class="side-top">
+      <div class="brand">
+        <div class="logo-wrap"><img class="logo" src="static/logo.png" alt="Logo"></div>
+        <div>
+          <div class="brand-title">Lifestyle &amp; Habits</div>
+          <div class="brand-sub">AI Wellness &amp; Focus</div>
+        </div>
+      </div>
+      <button class="theme-pill" id="quickThemeBtn" type="button" aria-label="Toggle theme" title="Switch Light / Dark theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+
+    <div class="userbox glass-sub">
+      <div class="avatar" id="userAvatar">U</div>
+      <div class="user-meta">
+        <span class="muted small">Welcome back</span>
+        <strong id="userName"></strong>
+      </div>
       <button class="btn ghost small" id="logoutBtn" type="button">Log out</button>
     </div>
+
     <nav id="nav" aria-label="Main">
-      <a href="#dashboard" data-route="dashboard">Dashboard</a>
-      <a href="#sleep" data-route="sleep">Sleep Tracker</a>
-      <a href="#habits" data-route="habits">Habit Tracker</a>
-      <a href="#tasks" data-route="tasks">Task Manager</a>
-      <a href="#goals" data-route="goals">Goal Manager</a>
-      <a href="#analytics" data-route="analytics">Productivity Analytics</a>
-      <a href="#predictions" data-route="predictions">AI Predictions</a>
-      <a href="#report" data-route="report">Weekly Report</a>
+      <div class="navgroup">Every day</div>
+      <a href="#dashboard" data-route="dashboard"><span class="nav-ico">🏠</span>Dashboard</a>
+      <a href="#sleep" data-route="sleep"><span class="nav-ico">🌙</span>Sleep Tracker</a>
+      <a href="#habits" data-route="habits"><span class="nav-ico">✨</span>Habit Tracker</a>
+      <a href="#tasks" data-route="tasks"><span class="nav-ico">⏱️</span>Tasks &amp; Focus</a>
+      <a href="#goals" data-route="goals"><span class="nav-ico">🎯</span>Goal Manager</a>
+      <div class="navgroup">Insights</div>
+      <a href="#analytics" data-route="analytics"><span class="nav-ico">📊</span>Analytics</a>
+      <a href="#predictions" data-route="predictions"><span class="nav-ico">🤖</span>AI Predictions</a>
+      <a href="#report" data-route="report"><span class="nav-ico">📑</span>Weekly Report</a>
+      <div class="navgroup">Me</div>
+      <a href="#achievements" data-route="achievements"><span class="nav-ico">🏆</span>Achievements</a>
+      <a href="#settings" data-route="settings"><span class="nav-ico">⚙️</span>Settings</a>
     </nav>
-    <div class="modelstate" id="modelState" aria-live="polite"></div>
+
+    <div class="modelstate glass-sub" id="modelState" aria-live="polite"></div>
   </aside>
+
   <main class="main">
     <div id="view" tabindex="-1"></div>
   </main>
@@ -34,19 +64,23 @@
 
 <section class="auth" id="auth" hidden>
   <div class="auth-card">
-    <div class="brand"><span class="logo" aria-hidden="true"></span>Lifestyle &amp; Habits</div>
+    <div class="auth-head">
+      <div class="logo-wrap lg"><img class="logo" src="static/logo.png" alt="Logo"></div>
+      <h1>Lifestyle &amp; Habits</h1>
+      <p class="muted small">Track sleep, build streaks &amp; unlock AI productivity insights</p>
+    </div>
     <div class="tabs" role="tablist">
       <button type="button" class="tab on" id="tabLogin" role="tab">Log in</button>
       <button type="button" class="tab" id="tabRegister" role="tab">Create account</button>
     </div>
     <form id="loginForm" class="stack">
-      <label>Username<input name="username" autocomplete="username" required maxlength="30"></label>
-      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-      <button class="btn" type="submit">Log in</button>
-      <p class="muted small">Demo account: <b>demo_u0001</b> / <b>demo1234</b></p>
+      <label>Username<input name="username" autocomplete="username" required maxlength="30" placeholder="Enter username"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="••••••••"></label>
+      <button class="btn primary-grad" type="submit">Log in</button>
+      <p class="muted small center">Demo account: <b>demo_u0001</b> / <b>demo1234</b></p>
     </form>
     <form id="registerForm" class="stack" hidden>
-      <label>Name<input name="name" required maxlength="60"></label>
+      <label>Name<input name="name" required maxlength="60" placeholder="Your full name"></label>
       <label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="30" placeholder="letters, numbers, _ . -"></label>
       <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="at least 6 characters"></label>
       <div class="row2">
@@ -56,14 +90,16 @@
         </label>
       </div>
       <label>Occupation<input name="occupation" maxlength="60"></label>
-      <button class="btn" type="submit">Create account</button>
+      <button class="btn primary-grad" type="submit">Create account</button>
     </form>
   </div>
 </section>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="lib/sql-wasm.js"></script>
-<script src="backend.js"></script>
-<script src="app.js"></script>
+<script src="seed.js"></script>
+<script src="models.js"></script>
+<script src="localapi.js"></script>
+<script src="static/app.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>
